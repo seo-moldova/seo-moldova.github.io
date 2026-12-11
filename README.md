@@ -2,6 +2,10 @@
 
 Static multilingual portfolio and service website published with GitHub Pages.
 
+## Project entry point / Документация проекта
+
+Before starting work, read [AGENTS.md](AGENTS.md) and [PROJECT_INSTRUCTIONS.md](PROJECT_INSTRUCTIONS.md). The project context is in [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md); the source registry and access limitations are in [SOURCES.md](SOURCES.md). Use [CONTENT_STYLE.md](CONTENT_STYLE.md) for all public copy, [ACTION_PLAN.md](ACTION_PLAN.md) for approved scope, and [WORK_LOG.md](WORK_LOG.md) for evidence and task history. Current repository files take precedence over outdated chat copies.
+
 ## Local preview
 
 ```powershell
@@ -20,7 +24,7 @@ Open `http://127.0.0.1:8765/`.
 - `css/style.css`: legacy shared component styles
 - `css/portfolio.css`: current portfolio, service and responsive UI layer
 - `js/site.js`: navigation, forms, analytics consent, project metrics and events
-- `js/seo-schema.js`: page-level JSON-LD enrichment
+- `js/seo-schema.js`: legacy compatibility stub; structured data is generated statically by `tools/structured-data.mjs`
 - `images/og/projects/`: project-specific social preview images
 
 ## Service pages
@@ -31,7 +35,7 @@ Service pages are generated from localized data in `tools/generate-services.mjs`
 node tools/generate-services.mjs
 ```
 
-After changing service data, regenerate the pages and update `sitemap.xml` if URLs change.
+After changing service data, regenerate the pages then run `node tools/structured-data.mjs` and update `sitemap.xml` if URLs change.
 
 Privacy pages and localized legal/footer copy are synchronized with:
 
