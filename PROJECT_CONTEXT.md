@@ -39,3 +39,5 @@ SEO — главное направление; Google Ads и GEO / AI Search —
 ## Этап AN — актуальное состояние (11.12.2026)
 
 Владелец поручил реализацию [ANALYTICS_PLAN.md](ANALYTICS_PLAN.md), без публикации GTM или реальных тестовых заявок без отдельной команды. AN02 выполнен. GTM draft workspace и [PR #1](https://github.com/seo-moldova/seo-moldova.github.io/pull/1) подготовлены, основной сайт пока сохраняет прежний GA4 напрямую. Проверки mock/Quick Preview пройдены в доступном контуре, фактическая приёмка не завершена. GSC требует верификации; GA4 custom dimensions, key events и связь GSC требуют доступной ручной настройки. См. [приёмку](reports/ANALYTICS_IMPLEMENTATION.md). Не смешивать исторический contact_intent и новые лиды, коммерческий и карьерный интерес.
+
+AN01, 11.12.2026: GSC ownership и Search Analytics восстановлены; отчёт индексации получен. Остались статус подачи sitemap и URL Inspection. AN08 теперь зависит от ручной настройки связи GA4, а не верификации GSC.

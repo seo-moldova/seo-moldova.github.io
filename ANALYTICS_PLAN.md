@@ -78,14 +78,14 @@ AllMetrics: начать с get_current_user, обновить список ре
 
 | ID | Фактическое состояние |
 | --- | --- |
-| AN01 | Файл подтверждения владельца добавлен в main (22966e2); ожидается подтверждение публичной доступности и Verify в GSC, затем повторный Search Analytics, sitemap и URL Inspection. AN01 открыт. |
+| AN01 | Доступ восстановлен: siteOwner, успешные totals/page за ноябрь, Page indexing прочитан (3 indexed, 1 alternate canonical; 07.12). Sitemap live HTTP 200, 78 URL; статус подачи sitemap и URL Inspection ещё проверить. AN01 открыт. |
 | AN02 | Выполнен: рабочая область CV Analytics AN01-AN11 через AllMetrics создана, read_back_completed; снимок live v1 сохранён, GTM не опубликован. |
 | AN03 | Подготовлены Google tag на прежний поток и черновой код PR, без переключения main; runtime и выпуск не проверены. |
 | AN04 | Подготовлен consent mode и отзыв RU/RO/EN; mock-проверки пройдены, сетевой тест обязателен. |
 | AN05 | Ветка PR и workspace: девять собственных событий, 2 тега/2 триггера/13 DLV; 61 mock-проверка, Quick Preview успешен; проверить реальные параметры, авто-события и все шаблоны. |
 | AN06 | Схема 11 параметров готова; GA4 custom dimensions отсутствуют, AllMetrics GA4 Admin read-only; требуется регистрация и проверка. |
 | AN07 | GA4 содержит только default purchase; generate_lead/контактные клики не зарегистрированы как key events. Ручная настройка, не считать purchase лидом. |
-| AN08 | Заблокирован: GSC ownership и отсутствие GA4 write/link API. |
+| AN08 | GSC ownership подтверждён; требуется ручная связь в GA4, write/link API недоступен. |
 | AN09 | Quick Preview вернул containerVersion; мок-тест пройден; browser worker ожидание, проверки checkout/сети/DebugView не выполнены. Нет разрешения на публикацию. |
 | AN10 | GA4 за ноябрь реально прочитан; методика сохранена; полный GA4/GSC отчёт после AN01/AN06–AN09. |
 | AN11 | Документы и PR обновлены; закрытие после релиза, приёмки и итоговой передачи. |

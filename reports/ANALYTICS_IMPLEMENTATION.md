@@ -43,3 +43,7 @@
 - https://developers.google.com/analytics/devguides/config/admin/v1/rest/v1alpha/EnhancedMeasurementSettings — переключатели Enhanced Measurement; https://support.google.com/analytics/answer/12229528 — лимиты.
 - https://support.google.com/analytics/answer/13128484 — key events; https://support.google.com/analytics/answer/10737381 — Search Console link.
 - https://support.google.com/webmasters/answer/9008080 — GSC ownership; https://formsubmit.co/ajax-documentation — AJAX API FormSubmit.
+
+## AN01 — повторная проверка после верификации
+
+11.12.2026: GSC URL-prefix подтверждён, AllMetrics возвращает siteOwner; отчёты Search Analytics за 01–30.11.2026 (totals и page) успешно получены. Частные показатели не публикуются. Публичный sitemap.xml HTTP 200, 78 уникальных URL, robots.txt содержит ссылку. Отчёт Page indexing из открытой вкладки правильного ресурса прочитан: данные на 07.12.2026, 3 indexed, 1 not indexed (Alternate page with proper canonical tag), не равно охвату всех 78 URL. Операции sitemap/URL Inspection в preview_data возвращают обычный Search Analytics, не подтверждают статус отправки sitemap и отдельные URL. Для завершения AN01 нужно открыть Sitemaps в GSC, проверить наличие/статус, при необходимости отправить sitemap.xml, проверить выборку URL через URL Inspection. AN08: ownership подтверждён, осталась ручная связь в GA4 (AllMetrics GA4 Admin read-only).
