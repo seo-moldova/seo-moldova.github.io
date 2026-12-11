@@ -74,3 +74,7 @@ Run `python tools/verify-static.py` for local links, anchors, canonical/hreflang
 Результаты проверки интерфейса, ссылок, SEO и GEO: [QUALITY_REVIEW](reports/QUALITY_REVIEW.md).
 
 После изменений услуг выполните `node tools/generate-services.mjs`, затем `node tools/structured-data.mjs`. Проверки: `python tools/verify-static.py` и `python tools/verify-quality.py`. Структурированные данные формируются в HTML; старый runtime-файл не должен менять их в браузере.
+
+### Аналитика
+
+[ANALYTICS_PLAN.md](ANALYTICS_PLAN.md) — согласованный этап; [результаты и приёмка](reports/ANALYTICS_IMPLEMENTATION.md), [методика ежемесячного отчёта](reports/ANALYTICS_MONTHLY_METHOD.md). Main сохраняет действующую аналитику; переход на GTM подготовлен в отдельном [черновом PR #1](https://github.com/seo-moldova/seo-moldova.github.io/pull/1). Не сливать до выполнения условий приёмки и отдельного разрешения на выпуск GTM.

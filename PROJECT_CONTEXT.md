@@ -35,3 +35,7 @@ SEO — главное направление; Google Ads и GEO / AI Search —
 План отдельного этапа аналитики и конверсий: [ANALYTICS_PLAN.md](ANALYTICS_PLAN.md). Реализация не начата.
 
 Новые задачи и решения фиксируются по правилам PROJECT_INSTRUCTIONS.md. Статусы и фактические действия — ACTION_PLAN.md и WORK_LOG.md; не дублировать их здесь по каждому пункту.
+
+## Этап AN — актуальное состояние (11.12.2026)
+
+Владелец поручил реализацию [ANALYTICS_PLAN.md](ANALYTICS_PLAN.md), без публикации GTM или реальных тестовых заявок без отдельной команды. AN02 выполнен. GTM draft workspace и [PR #1](https://github.com/seo-moldova/seo-moldova.github.io/pull/1) подготовлены, основной сайт пока сохраняет прежний GA4 напрямую. Проверки mock/Quick Preview пройдены в доступном контуре, фактическая приёмка не завершена. GSC требует верификации; GA4 custom dimensions, key events и связь GSC требуют доступной ручной настройки. См. [приёмку](reports/ANALYTICS_IMPLEMENTATION.md). Не смешивать исторический contact_intent и новые лиды, коммерческий и карьерный интерес.
