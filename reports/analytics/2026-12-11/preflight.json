@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-11",
+  "draft_branch": "cv/analytics-an",
+  "release_ready": false,
+  "static": {
+    "content_html": 80,
+    "sitemap_urls": 78,
+    "errors": 0
+  },
+  "link_graph": {
+    "reachable": 78,
+    "orphans": 0,
+    "max_depth": 3
+  },
+  "contract": {
+    "assertions": 61,
+    "status": "passed"
+  },
+  "actual_html_dom": {
+    "pages": 78,
+    "assertions": 722,
+    "status": "passed",
+    "browser": false
+  },
+  "compiled_google_runtime": {
+    "pages": 9,
+    "environment": "jsdom, all transports intercepted",
+    "GA4_ingestion_verified": false
+  },
+  "draft_chromium": {
+    "status": "blocked",
+    "reason": "socket() Operation not permitted; local server unavailable to cloud browser"
+  },
+  "production_browser": {
+    "status": "passed_with_limits",
+    "observed": [
+      "no script before choice",
+      "decline persists RU to RO",
+      "EN banner and settings work",
+      "one existing gtag script after consent"
+    ],
+    "network_ingestion_verified": false
+  },
+  "GTM_live": {
+    "version": 1,
+    "name": "Empty Container",
+    "tags": 0
+  },
+  "manual_submissions": 0,
+  "limitations": [
+    "Enhanced Measurement conflicts require GA4 Admin write",
+    "AN06 not configured",
+    "AN07 deferred",
+    "Tag Assistant/DebugView/Realtime not accepted",
+    "sitemap processing and HTML inspection unconfirmed",
+    "generator changes outside analytics restored"
+  ]
+}

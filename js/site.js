@@ -108,22 +108,30 @@
                 return;
             }
 
+            let submitting = false;
             form.addEventListener('submit', async event => {
                 event.preventDefault();
+                if (submitting || !form.checkValidity()) return;
+                submitting = true;
                 submit.disabled = true;
                 status.hidden = false;
                 status.className = 'form-status is-pending';
                 status.textContent = copy.sending;
 
                 try {
-                    const response = await fetch(form.action, {
+                    const endpoint = new URL(form.action);
+                    if (endpoint.origin !== 'https://formsubmit.co') throw new Error('provider');
+                    if (!endpoint.pathname.startsWith('/ajax/')) endpoint.pathname = '/ajax' + endpoint.pathname;
+                    const response = await fetch(endpoint.href, {
                         method: 'POST',
                         body: new FormData(form),
                         headers: { Accept: 'application/json' }
                     });
-                    if (!response.ok) {
-                        throw new Error(`Form submission failed: ${response.status}`);
-                    }
+                    if (!response.ok) throw new Error('http');
+                    let result;
+                    try { result = await response.json(); }
+                    catch (_) { throw new Error('invalid_response'); }
+                    if (result?.success !== true && result?.success !== 'true') throw new Error('provider');
                     form.reset();
                     status.className = 'form-status is-success';
                     status.textContent = copy.success;
@@ -131,7 +139,10 @@
                 } catch (error) {
                     status.className = 'form-status is-error';
                     status.textContent = copy.error;
+                    const category = ['http','provider','invalid_response'].includes(error.message) ? error.message : 'network';
+                    form.dispatchEvent(new CustomEvent('contact:error', {detail:category, bubbles:true}));
                 } finally {
+                    submitting = false;
                     submit.disabled = false;
                 }
             });
@@ -209,140 +220,230 @@
         });
     }
 
+    // Analytics is intentionally loaded only after explicit consent.
+    // GTM workspace must be verified and published separately before this branch is released.
+    const analyticsStorage = 'analytics-consent';
+    let analyticsActive = false;
+    let analyticsChoice = null;
+    let analyticsStorageFailed = false;
+    const path = location.pathname;
+    const parts = path.split('/').filter(Boolean);
+    const leaf = path.endsWith('/') ? 'index.html' : (parts.at(-1) || 'index.html');
+    const slug = leaf.replace(/\.html$/, '');
+    const pageType = /^cv[23]?\.html$/.test(leaf) ? 'cv'
+        : parts[0] === 'services' ? 'service'
+        : parts[0] === 'projects' ? 'project'
+        : ({index:'home', contacts:'contact', projects:'projects', experience:'experience',
+            about:'about', privacy:'privacy'}[slug] || 'other');
+    const context = {
+        page_language: ['ru','ro','en'].includes(language) ? language : 'ru',
+        page_type: pageType,
+        service_name: pageType === 'service' ? ({
+            'seo-promotion':'seo', 'promovare-seo':'seo', 'seo-services':'seo',
+            'seo-audit':'seo-audit', 'audit-seo':'seo-audit', 'technical-seo-audit':'seo-audit',
+            'site-structure':'site-architecture', 'structura-site':'site-architecture',
+            'site-architecture':'site-architecture', 'seo-local':'local-seo', 'local-seo':'local-seo',
+            'google-ads':'google-ads', geo:'geo'
+        }[slug] || 'other') : undefined,
+        project_name: pageType === 'project' ? slug : undefined,
+        content_intent: ['cv','experience'].includes(pageType) ? 'career'
+            : ['service','contact','project','projects'].includes(pageType) ? 'commercial' : 'neutral'
+    };
+    const getChoice = () => {
+        if (analyticsStorageFailed) return analyticsChoice;
+        try { return localStorage.getItem(analyticsStorage); }
+        catch (_) { analyticsStorageFailed = true; return analyticsChoice; }
+    };
+    const setChoice = value => {
+        analyticsChoice = value;
+        try { localStorage.setItem(analyticsStorage, value); }
+        catch (_) { analyticsStorageFailed = true; }
+    };
+    const accepted = () => analyticsActive && getChoice() === 'accepted';
+    function track(event, params = {}) {
+        if (!accepted()) return;
+        // Reset event-specific values so a previous dataLayer event cannot leak into this one.
+        window.dataLayer.push({event, ...context, cta_location: undefined, contact_method: undefined,
+            from_language: undefined, to_language: undefined, faq_id: undefined, error_type: undefined,
+            ...params});
+    }
+    function loadAnalytics() {
+        if (analyticsActive || getChoice() !== 'accepted') return;
+        analyticsActive = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        const denied = {analytics_storage:'denied', ad_storage:'denied',
+            ad_user_data:'denied', ad_personalization:'denied'};
+        window.gtag('consent', 'default', denied);
+        window.gtag('consent', 'update', {...denied, analytics_storage:'granted'});
+        // Exclude URL query/fragment and external referrer path, which can contain private data.
+        let referrer = '';
+        try {
+            if (document.referrer) {
+                const ref = new URL(document.referrer);
+                referrer = ref.origin === location.origin ? ref.origin + ref.pathname : ref.origin + '/';
+            }
+        } catch (_) {}
+        window.gtag('set', {page_location: location.origin + location.pathname, page_referrer: referrer,
+            ...Object.fromEntries(Object.entries(context).filter(([,v]) => v !== undefined)),
+            allow_google_signals:false, allow_ad_personalization_signals:false});
+        window.dataLayer.push({'gtm.start': Date.now(), event:'gtm.js'});
+        window.dataLayer.push({event:'cv_analytics_ready', ...context,
+            safe_page_location: location.origin + location.pathname, safe_page_referrer: referrer});
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NVVBKT7P';
+        script.dataset.googleAnalytics = 'gtm';
+        document.head.appendChild(script);
+    }
+    function stopAnalytics() {
+        analyticsActive = false;
+        window['ga-disable-G-W9MHRR5XNT'] = true;
+        // Update the loaded tag before leaving the page; never load it for a refusal.
+        if (window.gtag) window.gtag('consent', 'update', {analytics_storage:'denied',
+            ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+        // Remove only this integration's first-party Analytics cookies.
+        for (const pair of (document.cookie || '').split(';')) {
+            const name = pair.trim().split('=')[0];
+            if (name !== '_ga' && name !== '_ga_W9MHRR5XNT') continue;
+            const expiry = name + '=; Max-Age=0; path=/; SameSite=Lax';
+            document.cookie = expiry;
+            document.cookie = expiry + '; domain=' + location.hostname;
+        }
+    }
+    function revokeAnalytics() {
+        stopAnalytics();
+        setChoice('declined');
+        // Reload without the container, rather than leaving loaded tags active.
+        location.reload();
+    }
     function setupAnalyticsConsent() {
-        const storageKey = 'analytics-consent';
         const copy = {
-            ru: {
-                title: 'Настройки аналитики',
-                text: 'С вашего согласия сайт использует Google Analytics для оценки посещаемости и улучшения страниц.',
-                accept: 'Разрешить аналитику',
-                reject: 'Отказаться',
-                privacy: 'Политика конфиденциальности',
-                privacyUrl: '/privacy.html'
-            },
-            ro: {
-                title: 'Setări de analiză',
-                text: 'Cu acordul dvs., site-ul folosește Google Analytics pentru a evalua traficul și a îmbunătăți paginile.',
-                accept: 'Accept analiza',
-                reject: 'Refuz',
-                privacy: 'Politica de confidențialitate',
-                privacyUrl: '/ro/privacy.html'
-            },
-            en: {
-                title: 'Analytics settings',
-                text: 'With your consent, this site uses Google Analytics to measure visits and improve its pages.',
-                accept: 'Allow analytics',
-                reject: 'Decline',
-                privacy: 'Privacy policy',
-                privacyUrl: '/en/privacy.html'
-            }
+            ru: {title:'Настройки аналитики', text:'С вашего согласия сайт использует Google Analytics для оценки посещаемости и улучшения страниц.',
+                accept:'Разрешить аналитику', reject:'Отказаться', privacy:'Политика конфиденциальности', privacyUrl:'/privacy.html'},
+            ro: {title:'Setări de analiză', text:'Cu acordul dvs., site-ul folosește Google Analytics pentru a evalua traficul și a îmbunătăți paginile.',
+                accept:'Accept analiza', reject:'Refuz', privacy:'Politica de confidențialitate', privacyUrl:'/ro/privacy.html'},
+            en: {title:'Analytics settings', text:'With your consent, this site uses Google Analytics to measure visits and improve its pages.',
+                accept:'Allow analytics', reject:'Decline', privacy:'Privacy policy', privacyUrl:'/en/privacy.html'}
         };
-        const currentCopy = copy[language] || copy.en;
-
-        const getChoice = () => {
-            try {
-                return localStorage.getItem(storageKey);
-            } catch (error) {
-                return null;
-            }
-        };
-
-        const setChoice = value => {
-            try {
-                localStorage.setItem(storageKey, value);
-            } catch (error) {
-                // The choice remains valid for the current page when storage is unavailable.
-            }
-        };
-
-        const loadAnalytics = () => {
-            if (document.querySelector('script[data-google-analytics]')) {
-                return;
-            }
-            window.dataLayer = window.dataLayer || [];
-            window.gtag = function () {
-                window.dataLayer.push(arguments);
-            };
-            window.gtag('js', new Date());
-            window.gtag('config', 'G-W9MHRR5XNT', { anonymize_ip: true });
-
-            const script = document.createElement('script');
-            script.async = true;
-            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-W9MHRR5XNT';
-            script.dataset.googleAnalytics = 'true';
-            document.head.appendChild(script);
-        };
-
-        if (getChoice() === 'accepted') {
-            loadAnalytics();
-        } else if (getChoice() !== 'declined') {
+        const current = copy[language] || copy.en;
+        function showBanner() {
+            if (document.querySelector('.consent-banner')) return;
             const banner = document.createElement('aside');
             banner.className = 'consent-banner';
-            banner.setAttribute('aria-label', currentCopy.title);
-            banner.innerHTML = `
-                <div>
-                    <strong>${currentCopy.title}</strong>
-                    <p>${currentCopy.text} <a href="${currentCopy.privacyUrl}">${currentCopy.privacy}</a>.</p>
-                </div>
-                <div class="consent-actions">
-                    <button type="button" class="btn btn-outline" data-consent="declined">${currentCopy.reject}</button>
-                    <button type="button" class="btn btn-primary" data-consent="accepted">${currentCopy.accept}</button>
-                </div>`;
-            banner.addEventListener('click', event => {
-                const button = event.target.closest('[data-consent]');
-                if (!button) {
-                    return;
-                }
-                const choice = button.dataset.consent;
-                setChoice(choice);
-                banner.remove();
-                if (choice === 'accepted') {
-                    loadAnalytics();
-                }
-            });
-            document.body.appendChild(banner);
+            banner.setAttribute('aria-label', current.title);
+            const content = document.createElement('div');
+            const title = document.createElement('strong');
+            title.textContent = current.title;
+            const text = document.createElement('p');
+            text.append(current.text + ' ');
+            const privacy = document.createElement('a');
+            privacy.href = current.privacyUrl;
+            privacy.textContent = current.privacy;
+            text.append(privacy, '.');
+            content.append(title, text);
+            const actions = document.createElement('div');
+            actions.className = 'consent-actions';
+            for (const [choice,label,style] of [['declined',current.reject,'btn-outline'],['accepted',current.accept,'btn-primary']]) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'btn ' + style;
+                button.dataset.consent = choice;
+                button.textContent = label;
+                button.addEventListener('click', () => {
+                    if (choice === 'declined' && analyticsActive) { revokeAnalytics(); return; }
+                    setChoice(choice);
+                    banner.remove();
+                    if (choice === 'accepted') loadAnalytics();
+                });
+                actions.append(button);
+            }
+            banner.append(content, actions);
+            document.body.append(banner);
         }
-
+        if (getChoice() === 'accepted') loadAnalytics();
+        else if (getChoice() !== 'declined') showBanner();
         document.querySelectorAll('[data-reset-consent]').forEach(button => {
-            button.addEventListener('click', () => {
-                try {
-                    localStorage.removeItem(storageKey);
-                } catch (error) {
-                    // Reloading still restores the default no-analytics state for this page.
-                }
-                window.location.reload();
-            });
+            button.addEventListener('click', showBanner);
+        });
+        window.addEventListener('storage', event => {
+            if ((event.key === analyticsStorage || event.key === null) && analyticsActive && getChoice() !== 'accepted') {
+                stopAnalytics();
+                location.reload();
+            }
+        });
+        window.addEventListener('pageshow', event => {
+            if (event.persisted && analyticsActive && getChoice() !== 'accepted') {
+                stopAnalytics();
+                location.reload();
+            }
         });
     }
-
     function setupAnalytics() {
-        const track = (eventName, parameters) => {
-            if (typeof window.gtag === 'function') {
-                window.gtag('event', eventName, parameters);
-            }
-        };
-
+        const locationOf = link => link.closest('footer') ? 'footer'
+            : link.closest('header, .cv-context-nav') ? 'navigation'
+            : link.closest('.hero, .hero-section, .service-hero') ? 'hero'
+            : link.closest('.cta-section, .case-cta, .cta-card') ? 'cta' : 'content';
+        function destinationLanguage(url) {
+            if (url.pathname === '/cv2.html') return 'ro';
+            if (url.pathname === '/cv3.html') return 'en';
+            const segments = url.pathname.split('/').filter(Boolean);
+            return ['ro','en','ru'].includes(segments[0]) ? segments[0]
+                : ['projects','services'].includes(segments[0]) && ['ro','en','ru'].includes(segments[1])
+                ? segments[1] : 'ru';
+        }
         document.addEventListener('click', event => {
-            const link = event.target.closest('a');
-            if (!link) {
-                return;
+            const link = event.target.closest('a[href]');
+            if (!link || !accepted()) return;
+            let url;
+            try { url = new URL(link.href, location.href); } catch (_) { return; }
+            const placement = locationOf(link);
+            const common = {cta_location:placement};
+            if (url.origin === location.origin && link.closest('.lang-switcher, .cv-context-nav')) {
+                const to = destinationLanguage(url);
+                if (to !== language && (link.closest('.lang-switcher') || link.hasAttribute('lang'))) {
+                    track('language_switch', {...common, from_language:language, to_language:to});
+                    return;
+                }
             }
-
-            const href = link.getAttribute('href') || '';
-            let channel = '';
-            if (href.startsWith('mailto:')) channel = 'email';
-            else if (href.includes('t.me/')) channel = 'telegram';
-            else if (href.endsWith('.pdf')) channel = 'cv_download';
-            else if (href.includes('contacts.html')) channel = 'contact_page';
-
-            if (channel) {
-                track('contact_intent', { channel, link_url: link.href });
+            if (url.protocol === 'mailto:') {
+                track('click_email', {...common, contact_method:'email',
+                    content_intent: context.content_intent === 'career' ? 'career' : 'commercial'});
+            } else if (url.hostname === 't.me' || url.hostname === 'telegram.me') {
+                track('click_telegram', {...common, contact_method:'telegram',
+                    content_intent: context.content_intent === 'career' ? 'career' : 'commercial'});
+            } else if (url.hostname === 'linkedin.com' || url.hostname.endsWith('.linkedin.com')) {
+                track('social_click', {...common, contact_method:'linkedin'});
+            } else if (url.origin === location.origin && /\.pdf$/i.test(url.pathname)) {
+                // The existing GA4 enhanced measurement file_download is the sole CV download event.
+                return;
+            } else if (link.matches('.btn, .btn-cv, .project-card, .ppc-home-link') &&
+                       url.origin === location.origin) {
+                const career = /^\/cv[23]?\.html$/.test(url.pathname) || /\/experience\.html$/.test(url.pathname);
+                track('cta_click', {...common, content_intent:career ? 'career'
+                    : /\/contacts\.html$/.test(url.pathname) ? 'commercial' : context.content_intent});
             }
         });
-
+        const started = new WeakSet();
         document.querySelectorAll('.feedback-form').forEach(form => {
+            const start = event => {
+                if (!accepted() || started.has(form) || !event.target.matches('input:not([type=hidden]),textarea,select')) return;
+                started.add(form);
+                track('form_start', {contact_method:'contact_form', content_intent:'commercial'});
+            };
+            form.addEventListener('input', start);
+            form.addEventListener('change', start);
             form.addEventListener('contact:submitted', () => {
-                track('generate_lead', { method: 'contact_form' });
+                track('generate_lead', {contact_method:'contact_form', content_intent:'commercial'});
+            });
+            form.addEventListener('contact:error', event => {
+                track('form_error', {contact_method:'contact_form', content_intent:'commercial',
+                    error_type:['http','provider','network','invalid_response'].includes(event.detail) ? event.detail : 'network'});
+            });
+        });
+        document.querySelectorAll('.faq-list details').forEach((item,index) => {
+            item.addEventListener('toggle', () => {
+                if (item.open) track('faq_expand', {faq_id:(context.service_name || 'other') + '-' + (index + 1)});
             });
         });
     }

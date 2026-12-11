@@ -22,9 +22,9 @@
 | Источник | Назначение | Состояние на 11.12.2026 |
 | --- | --- | --- |
 | AllMetrics, подключение в ChatGPT | GSC, GA4, Keyword Planner, SERP и аудит сайта | Авторизация подтверждена; список источников доступен |
-| [Google Search Console](https://search.google.com/search-console/) | Индексация, клики, показы, позиции, запросы, страницы | URL-prefix подтверждён, siteOwner; Search Analytics totals/page за ноябрь успешно получены. Page indexing прочитан (данные 07.12). Sitemap подан, Couldn't fetch; live HTTP 200, XML/robots сверены; GSC Live Test sitemap успешен; обработка в Sitemaps и URL Inspection HTML ещё не подтверждены (11.12.2026) |
-| [Google Analytics](https://analytics.google.com/) | Сессии, события, конверсии и источники | Веб-поток подтверждён, 0 custom dimensions, только default purchase. Повторный отчёт по событиям за ноябрь успешно получен, прежний сбор подтверждён. GA4 Admin AllMetrics read-only (11.12.2026) |
-| [Google Tag Manager](https://tagmanager.google.com/) | Управление тегами | Личный веб-контейнер seo-moldova.github.io создан владельцем; обнаружен в AllMetrics. Live v1 Empty Container подтверждён до и после. Запись через AllMetrics подтверждена, отдельная workspace с 2 тегами, 2 триггерами, 13 DLV и Quick Preview. Публикации не было; main сохраняет прямой gtag.js; черновой PR #1. Браузерный runtime waiting_for_worker. |
+| [Google Search Console](https://search.google.com/search-console/) | Индексация, клики, показы, позиции, запросы, страницы | UI доступен: sitemap Couldn't fetch / 0 discovered, 11.12.2026. Выборка 9 HTML URL/canonical выполнена: 3 главные индексируются, 6 страниц неизвестны Google; Live Test SEO-аудита успешен. Search Analytics доступен. |
+| [Google Analytics](https://analytics.google.com/) | Сессии, события, конверсии и источники | GA4 UI доступен в подключённом браузере: 11 event-scoped измерений зарегистрированы, конфликтующие Enhanced Measurement отключены; независимо проверены Admin/metadata и native runtime. API settings остаётся read-only, source_write в каталоге нет. AN07 не менялся. |
+| [Google Tag Manager](https://tagmanager.google.com/) | Управление тегами | CV workspace: 2 тега, 2 триггера, 13 DLV; page_view контекст и рекламные boolean исправлены, read-back/Quick Preview подтверждены. Скомпилированный draft исполнен в jsdom, транспорт перехвачен. Live v1 Empty Container. Реальная браузерная сеть draft не принята; main сохраняет gtag.js. |
 | Google Keyword Planner через AllMetrics | Частотность и новые исследования | Список ресурсов доступен; конкретный рекламный ресурс для нового исследования выбирать по действующему разрешению, не по чужому клиентскому аккаунту |
 | [Ubersuggest](https://neilpatel.com/ubersuggest/) | Спрос, конкуренты, ссылки, AI-видимость | Список проектов возвращается; проекта для seo-moldova.github.io не обнаружено. AI-ответы не запрашивались; не считать L03 закрытым |
 | [PageSpeed Insights](https://pagespeed.web.dev/) | Лабораторные показатели и доступные полевые CWV | Предназначенный источник; замер не выполнялся |
@@ -49,3 +49,9 @@
 Подробности новых проверок и ограничения: [AN — исполнение и приёмка](reports/ANALYTICS_IMPLEMENTATION.md).
 
 11.12.2026: связь GA4–GSC подтверждена в интерфейсе GA4 и сверена с существующим потоком через AllMetrics (AN08). Связанные отчёты ещё не проверены.
+
+11.12.2026, предпубликационный проход: [доказательства](reports/ANALYTICS_PREFLIGHT_2026-12-11.md). Все 78 URL проверены статически и в jsdom; live consent — в Chrome. GSC UI в текущем браузере требует входа; sitemap processing/HTML Inspection не перепроверены. Предыдущие browser/DNS ограничения описывают прошлый проход; текущие ограничения и фактическое покрытие приведены в новом отчёте.
+
+11.12.2026, вечер: [новая проверка и настройка](reports/ANALYTICS_FOLLOWUP_2026-12-11.md). Прежние ограничения входа GA4/GSC в облачном браузере не описывают доступ через нынешний подключённый браузер. Локальный Chromium по-прежнему блокируется средой; его ограничения не отключались.
+
+11.12.2026, браузерный CI: [проверенный коммит и покрытие](reports/ANALYTICS_BROWSER_CI_2026-12-11.md), [успешный запуск](https://github.com/seo-moldova/seo-moldova.github.io/actions/runs/48871638672). Настоящий Chromium выполнил 774 проверки; frontend/dataLayer/согласие/mock-формы проверены. Предыдущая невозможность локального запуска сохраняется, но больше не означает отсутствие браузерного тестирования черновика. Нативный Google transport в Chrome не принят.

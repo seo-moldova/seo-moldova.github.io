@@ -1,0 +1,35 @@
+name: Analytics native release acceptance
+on:
+  push:
+    branches: [cv/analytics-an]
+    paths: ['tools/test-analytics-native.mjs', '.github/workflows/analytics-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Native Google transport and consent on RU RO EN
+        shell: bash
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/cv-http.log" 2>&1 &
+          cv_server_pid=$!
+          trap 'kill "$cv_server_pid" 2>/dev/null || true' EXIT
+          node tools/test-analytics-native.mjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: analytics-native-acceptance
+          path: .audit/analytics-native.json
+          include-hidden-files: true
+          retention-days: 14

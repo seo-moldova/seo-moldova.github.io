@@ -1,0 +1,635 @@
+{
+  "date": "2026-12-11",
+  "publicContainerId": "GTM-NVVBKT7P",
+  "measurementId": "G-W9MHRR5XNT",
+  "published": false,
+  "tags": [
+    {
+      "name": "CV - Google tag - existing GA4",
+      "type": "googtag",
+      "parameter": [
+        {
+          "type": "template",
+          "key": "tagId",
+          "value": "G-W9MHRR5XNT"
+        },
+        {
+          "type": "list",
+          "key": "configSettingsTable",
+          "list": [
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "page_location"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - safe_page_location}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "page_referrer"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - safe_page_referrer}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "allow_google_signals"
+                },
+                {
+                  "type": "boolean",
+                  "key": "parameterValue",
+                  "value": "false"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "allow_ad_personalization_signals"
+                },
+                {
+                  "type": "boolean",
+                  "key": "parameterValue",
+                  "value": "false"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "page_language"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - page_language}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "page_type"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - page_type}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "service_name"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - service_name}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "project_name"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - project_name}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "content_intent"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - content_intent}}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tagFiringOption": "oncePerLoad",
+      "consentSettings": {
+        "consentStatus": "needed",
+        "consentType": {
+          "type": "list",
+          "list": [
+            {
+              "type": "template",
+              "value": "analytics_storage"
+            }
+          ]
+        }
+      },
+      "firingTriggerId": [
+        "3"
+      ]
+    },
+    {
+      "name": "CV - GA4 - site events",
+      "type": "gaawe",
+      "parameter": [
+        {
+          "type": "list",
+          "key": "eventSettingsTable",
+          "list": [
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "page_language"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - page_language}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "page_type"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - page_type}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "service_name"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - service_name}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "project_name"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - project_name}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "cta_location"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - cta_location}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "contact_method"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - contact_method}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "from_language"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - from_language}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "to_language"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - to_language}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "faq_id"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - faq_id}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "error_type"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - error_type}}"
+                }
+              ]
+            },
+            {
+              "type": "map",
+              "map": [
+                {
+                  "type": "template",
+                  "key": "parameter",
+                  "value": "content_intent"
+                },
+                {
+                  "type": "template",
+                  "key": "parameterValue",
+                  "value": "{{CV DLV - content_intent}}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "template",
+          "key": "eventName",
+          "value": "{{Event}}"
+        },
+        {
+          "type": "template",
+          "key": "measurementIdOverride",
+          "value": "G-W9MHRR5XNT"
+        }
+      ],
+      "tagFiringOption": "oncePerEvent",
+      "consentSettings": {
+        "consentStatus": "needed",
+        "consentType": {
+          "type": "list",
+          "list": [
+            {
+              "type": "template",
+              "value": "analytics_storage"
+            }
+          ]
+        }
+      },
+      "firingTriggerId": [
+        "5"
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "name": "CV - Analytics ready (after consent)",
+      "type": "customEvent",
+      "triggerId": "3",
+      "customEventFilter": [
+        {
+          "type": "equals",
+          "parameter": [
+            {
+              "type": "template",
+              "key": "arg0",
+              "value": "{{_event}}"
+            },
+            {
+              "type": "template",
+              "key": "arg1",
+              "value": "cv_analytics_ready"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CV - Site event allowlist",
+      "type": "customEvent",
+      "triggerId": "5",
+      "customEventFilter": [
+        {
+          "type": "matchRegex",
+          "parameter": [
+            {
+              "type": "template",
+              "key": "arg0",
+              "value": "{{_event}}"
+            },
+            {
+              "type": "template",
+              "key": "arg1",
+              "value": "^(generate_lead|click_email|click_telegram|cta_click|language_switch|form_start|form_error|faq_expand|social_click)$"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "name": "CV DLV - page_language",
+      "type": "v",
+      "parameter": [
+        {
+          "type": "integer",
+          "key": "dataLayerVersion",
+          "value": "2"
+        },
+        {
+          "type": "template",
+          "key": "name",
+          "value": "page_language"
+        }
+      ]
+    },
+    {
+      "name": "CV DLV - project_name",
+      "type": "v",
+      "parameter": [
+        {
+          "type": "integer",
+          "key": "dataLayerVersion",
+          "value": "2"
+        },
+        {
+          "type": "template",
+          "key": "name",
+          "value": "project_name"
+        }
+      ]
+    },
+    {
+      "name": "CV DLV - page_type",
+      "type": "v",
+      "parameter": [
+        {
+          "type": "integer",
+          "key": "dataLayerVersion",
+          "value": "2"
+        },
+        {
+          "type": "template",
+          "key": "name",
+          "value": "page_type"
+        }
+      ]
+    },
+    {
+      "name": "CV DLV - service_name",
+      "type": "v",
+      "parameter": [
+        {
+          "type": "integer",
+          "key": "dataLayerVersion",
+          "value": "2"
+        },
+        {
+          "type": "template",
+          "key": "name",
+          "value": "service_name"
+        }
+      ]
+    },
+    {
+      "name": "CV DLV - cta_location",
+      "type": "v",
+      "parameter": [
+        {
+          "type": "integer",
+          "key": "dataLayerVersion",
+          "value": "2"
+        },
+        {
+          "type": "template",
+          "key": "name",
+          "value": "cta_location"
+        }
+      ]
+    },
+    {
+      "name": "CV DLV - contact_method",
+      "type": "v",
+      "parameter": [
+        {
+          "type": "integer",
+          "key": "dataLayerVersion",
+          "value": "2"
+        },
+        {
+          "type": "template",
+          "key": "name",
+          "value": "contact_method"
+        }
+      ]
+    },
+    {
+      "name": "CV DLV - from_language",
+      "type": "v",
+      "parameter": [
+        {
+          "type": "integer",
+          "key": "dataLayerVersion",
+          "value": "2"
+        },
+        {
+          "type": "template",
+          "key": "name",
+          "value": "from_language"
+        }
+      ]
+    },
+    {
+      "name": "CV DLV - to_language",
+      "type": "v",
+      "parameter": [
+        {
+          "type": "integer",
+          "key": "dataLayerVersion",
+          "value": "2"
+        },
+        {
+          "type": "template",
+          "key": "name",
+          "value": "to_language"
+        }
+      ]
+    },
+    {
+      "name": "CV DLV - faq_id",
+      "type": "v",
+      "parameter": [
+        {
+          "type": "integer",
+          "key": "dataLayerVersion",
+          "value": "2"
+        },
+        {
+          "type": "template",
+          "key": "name",
+          "value": "faq_id"
+        }
+      ]
+    },
+    {
+      "name": "CV DLV - error_type",
+      "type": "v",
+      "parameter": [
+        {
+          "type": "integer",
+          "key": "dataLayerVersion",
+          "value": "2"
+        },
+        {
+          "type": "template",
+          "key": "name",
+          "value": "error_type"
+        }
+      ]
+    },
+    {
+      "name": "CV DLV - content_intent",
+      "type": "v",
+      "parameter": [
+        {
+          "type": "integer",
+          "key": "dataLayerVersion",
+          "value": "2"
+        },
+        {
+          "type": "template",
+          "key": "name",
+          "value": "content_intent"
+        }
+      ]
+    },
+    {
+      "name": "CV DLV - safe_page_location",
+      "type": "v",
+      "parameter": [
+        {
+          "type": "integer",
+          "key": "dataLayerVersion",
+          "value": "2"
+        },
+        {
+          "type": "template",
+          "key": "name",
+          "value": "safe_page_location"
+        }
+      ]
+    },
+    {
+      "name": "CV DLV - safe_page_referrer",
+      "type": "v",
+      "parameter": [
+        {
+          "type": "integer",
+          "key": "dataLayerVersion",
+          "value": "2"
+        },
+        {
+          "type": "template",
+          "key": "name",
+          "value": "safe_page_referrer"
+        }
+      ]
+    }
+  ]
+}

@@ -18,7 +18,7 @@ const locale = {
       ['Кто обрабатывает данные', 'Ответственный за данные — Иван Придорожнов. По вопросам конфиденциальности: <a href="mailto:ipridorojnov@gmail.com">ipridorojnov@gmail.com</a>.'],
       ['Какие данные собираются', 'Контактная форма может передавать имя, email, адрес сайта, текст сообщения и отметку о согласии. После согласия на аналитику Google Analytics также может получать технические сведения об устройстве, страницах и источнике перехода.'],
       ['Зачем используются данные', 'Данные формы нужны только для ответа на обращение и обсуждения проекта. Аналитика используется для понимания работы сайта и улучшения его страниц.'],
-      ['Сторонние сервисы', 'Форма отправляется через FormSubmit и затем поступает на email. Сайт размещён на GitHub Pages. Google Analytics загружается только после вашего согласия. Эти сервисы могут обрабатывать технические данные по собственным правилам.'],
+      ['Сторонние сервисы', 'Форма отправляется через FormSubmit и затем поступает на email. Сайт размещён на GitHub Pages. Google Tag Manager и Google Analytics загружаются только после вашего согласия. Эти сервисы могут обрабатывать технические данные по собственным правилам.'],
       ['Срок хранения и ваши права', 'Переписка хранится столько, сколько необходимо для ответа и ведения деловой коммуникации. Вы можете запросить доступ, исправление или удаление своих данных, написав на email выше. Выбор аналитики хранится локально в браузере и может быть сброшен очисткой данных сайта.']
     ]
   },
@@ -35,7 +35,7 @@ const locale = {
       ['Cine prelucrează datele', 'Operatorul datelor este Ivan Pridorojnov. Pentru întrebări despre confidențialitate: <a href="mailto:ipridorojnov@gmail.com">ipridorojnov@gmail.com</a>.'],
       ['Datele colectate', 'Formularul de contact poate transmite numele, adresa de email, site-ul, mesajul și confirmarea consimțământului. După acceptarea analizei, Google Analytics poate primi informații tehnice despre dispozitiv, paginile vizitate și sursa accesării.'],
       ['Cum sunt folosite datele', 'Datele din formular sunt utilizate doar pentru a răspunde solicitării și pentru a discuta un posibil proiect. Datele analitice sunt folosite pentru a înțelege funcționarea site-ului și a îmbunătăți paginile.'],
-      ['Servicii terțe', 'Formularul este procesat prin FormSubmit și livrat prin email. Site-ul este găzduit pe GitHub Pages. Google Analytics se încarcă doar după consimțământ. Acești furnizori pot prelucra date tehnice conform propriilor reguli.'],
+      ['Servicii terțe', 'Formularul este procesat prin FormSubmit și livrat prin email. Site-ul este găzduit pe GitHub Pages. Google Tag Manager și Google Analytics se încarcă doar după consimțământ. Acești furnizori pot prelucra date tehnice conform propriilor reguli.'],
       ['Păstrarea datelor și drepturile dvs.', 'Corespondența este păstrată numai atât timp cât este necesar pentru răspuns și comunicarea profesională relevantă. Puteți solicita accesul, corectarea sau ștergerea datelor prin email. Alegerea privind analiza este stocată local în browser și poate fi resetată prin ștergerea datelor site-ului.']
     ]
   },
@@ -51,7 +51,7 @@ const locale = {
       ['Who processes the data', 'The data controller is Ivan Pridorojnov. For privacy questions, email <a href="mailto:ipridorojnov@gmail.com">ipridorojnov@gmail.com</a>.'],
       ['Data collected', 'The contact form may send your name, email address, website, message and consent confirmation. After analytics consent, Google Analytics may also receive technical information about the device, visited pages and referral source.'],
       ['How the data is used', 'Form data is used only to reply to your enquiry and discuss a possible project. Analytics data is used to understand website performance and improve its pages.'],
-      ['Service providers', 'The form is processed by FormSubmit and delivered by email. The website is hosted on GitHub Pages. Google Analytics loads only after consent. These providers may process technical data under their own terms.'],
+      ['Service providers', 'The form is processed by FormSubmit and delivered by email. The website is hosted on GitHub Pages. Google Tag Manager and Google Analytics load only after consent. These providers may process technical data under their own terms.'],
       ['Retention and your rights', 'Correspondence is retained only as long as needed to answer and maintain relevant business communication. You can request access, correction or deletion by emailing the address above. The analytics choice is stored locally in your browser and can be reset by clearing site data.']
     ]
   }

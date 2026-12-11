@@ -1,0 +1,71 @@
+name: Analytics browser preflight
+
+on:
+  push:
+    branches: [cv/analytics-an]
+    paths:
+      - '.github/workflows/analytics-preflight.yml'
+      - '**/*.html'
+      - 'js/**'
+      - 'css/**'
+      - 'tools/test-analytics-*.mjs'
+      - 'tools/verify-static.py'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'sitemap.xml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: analytics-preflight-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Install test dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify source and event contract
+        run: |
+          python tools/verify-static.py
+          npm run test:analytics
+      - name: Check the unpublished draft in Chromium
+        shell: bash
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/cv-http.log" 2>&1 &
+          cv_server_pid=$!
+          trap 'kill "$cv_server_pid" 2>/dev/null || true' EXIT
+          python - <<'PY'
+          import time, urllib.request
+          for attempt in range(50):
+              try:
+                  urllib.request.urlopen('http://127.0.0.1:8765/', timeout=1).close()
+                  break
+              except OSError:
+                  time.sleep(0.1)
+          else:
+              raise RuntimeError('Local test server did not start')
+          PY
+          npm run test:analytics:browser
+      - name: Retain test evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: analytics-browser-preflight
+          path: |
+            .audit/analytics-browser.json
+            .audit/analytics-dom.json
+          include-hidden-files: true
+          retention-days: 14

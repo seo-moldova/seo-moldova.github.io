@@ -1,0 +1,1049 @@
+{
+  "date": "2026-12-11",
+  "mode": "real Chromium DOM; GTM blocked; FormSubmit mocked",
+  "pages": [
+    {
+      "path": "/",
+      "width": 1366,
+      "language": "ru",
+      "type": "home"
+    },
+    {
+      "path": "/experience.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "experience"
+    },
+    {
+      "path": "/projects.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "projects"
+    },
+    {
+      "path": "/about.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "about"
+    },
+    {
+      "path": "/contacts.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "contact"
+    },
+    {
+      "path": "/cv.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "cv"
+    },
+    {
+      "path": "/cv2.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "cv"
+    },
+    {
+      "path": "/cv3.html",
+      "width": 1366,
+      "language": "en",
+      "type": "cv"
+    },
+    {
+      "path": "/projects/ru/tvn.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/bursa-muncii.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/cetarom.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/strand.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/andiva.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/loremaesthetic.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/taxonest.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/lista.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/mobilestyles.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/uls.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/exportportal.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/vinrecords.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/ro/index.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "home"
+    },
+    {
+      "path": "/ro/experience.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "experience"
+    },
+    {
+      "path": "/ro/projects.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "projects"
+    },
+    {
+      "path": "/ro/about.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "about"
+    },
+    {
+      "path": "/ro/contacts.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "contact"
+    },
+    {
+      "path": "/projects/ro/tvn.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/bursa-muncii.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/cetarom.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/strand.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/andiva.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/loremaesthetic.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/taxonest.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/lista.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/mobilestyles.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/uls.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/exportportal.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/vinrecords.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/en/index.html",
+      "width": 1366,
+      "language": "en",
+      "type": "home"
+    },
+    {
+      "path": "/en/experience.html",
+      "width": 1366,
+      "language": "en",
+      "type": "experience"
+    },
+    {
+      "path": "/en/projects.html",
+      "width": 1366,
+      "language": "en",
+      "type": "projects"
+    },
+    {
+      "path": "/en/about.html",
+      "width": 1366,
+      "language": "en",
+      "type": "about"
+    },
+    {
+      "path": "/en/contacts.html",
+      "width": 1366,
+      "language": "en",
+      "type": "contact"
+    },
+    {
+      "path": "/projects/en/tvn.html",
+      "width": 1366,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/bursa-muncii.html",
+      "width": 1366,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/cetarom.html",
+      "width": 1366,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/strand.html",
+      "width": 1366,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/andiva.html",
+      "width": 1366,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/loremaesthetic.html",
+      "width": 1366,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/taxonest.html",
+      "width": 1366,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/lista.html",
+      "width": 1366,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/mobilestyles.html",
+      "width": 1366,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/uls.html",
+      "width": 1366,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/exportportal.html",
+      "width": 1366,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/vinrecords.html",
+      "width": 1366,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/services/ru/seo-promotion.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "service",
+      "service": "seo"
+    },
+    {
+      "path": "/services/ru/seo-audit.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "service",
+      "service": "seo-audit"
+    },
+    {
+      "path": "/services/ru/site-structure.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "service",
+      "service": "site-architecture"
+    },
+    {
+      "path": "/services/ru/local-seo.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "service",
+      "service": "local-seo"
+    },
+    {
+      "path": "/services/ro/promovare-seo.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "service",
+      "service": "seo"
+    },
+    {
+      "path": "/services/ro/audit-seo.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "service",
+      "service": "seo-audit"
+    },
+    {
+      "path": "/services/ro/structura-site.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "service",
+      "service": "site-architecture"
+    },
+    {
+      "path": "/services/ro/seo-local.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "service",
+      "service": "local-seo"
+    },
+    {
+      "path": "/services/en/seo-services.html",
+      "width": 1366,
+      "language": "en",
+      "type": "service",
+      "service": "seo"
+    },
+    {
+      "path": "/services/en/technical-seo-audit.html",
+      "width": 1366,
+      "language": "en",
+      "type": "service",
+      "service": "seo-audit"
+    },
+    {
+      "path": "/services/en/site-architecture.html",
+      "width": 1366,
+      "language": "en",
+      "type": "service",
+      "service": "site-architecture"
+    },
+    {
+      "path": "/services/en/local-seo.html",
+      "width": 1366,
+      "language": "en",
+      "type": "service",
+      "service": "local-seo"
+    },
+    {
+      "path": "/privacy.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "privacy"
+    },
+    {
+      "path": "/ro/privacy.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "privacy"
+    },
+    {
+      "path": "/en/privacy.html",
+      "width": 1366,
+      "language": "en",
+      "type": "privacy"
+    },
+    {
+      "path": "/projects/ru/google-ads.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/google-ads.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/google-ads.html",
+      "width": 1366,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/services/ru/google-ads.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "service",
+      "service": "google-ads"
+    },
+    {
+      "path": "/services/ru/geo.html",
+      "width": 1366,
+      "language": "ru",
+      "type": "service",
+      "service": "geo"
+    },
+    {
+      "path": "/services/ro/google-ads.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "service",
+      "service": "google-ads"
+    },
+    {
+      "path": "/services/ro/geo.html",
+      "width": 1366,
+      "language": "ro",
+      "type": "service",
+      "service": "geo"
+    },
+    {
+      "path": "/services/en/google-ads.html",
+      "width": 1366,
+      "language": "en",
+      "type": "service",
+      "service": "google-ads"
+    },
+    {
+      "path": "/services/en/geo.html",
+      "width": 1366,
+      "language": "en",
+      "type": "service",
+      "service": "geo"
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "language": "ru",
+      "type": "home"
+    },
+    {
+      "path": "/experience.html",
+      "width": 390,
+      "language": "ru",
+      "type": "experience"
+    },
+    {
+      "path": "/projects.html",
+      "width": 390,
+      "language": "ru",
+      "type": "projects"
+    },
+    {
+      "path": "/about.html",
+      "width": 390,
+      "language": "ru",
+      "type": "about"
+    },
+    {
+      "path": "/contacts.html",
+      "width": 390,
+      "language": "ru",
+      "type": "contact"
+    },
+    {
+      "path": "/cv.html",
+      "width": 390,
+      "language": "ru",
+      "type": "cv"
+    },
+    {
+      "path": "/cv2.html",
+      "width": 390,
+      "language": "ro",
+      "type": "cv"
+    },
+    {
+      "path": "/cv3.html",
+      "width": 390,
+      "language": "en",
+      "type": "cv"
+    },
+    {
+      "path": "/projects/ru/tvn.html",
+      "width": 390,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/bursa-muncii.html",
+      "width": 390,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/cetarom.html",
+      "width": 390,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/strand.html",
+      "width": 390,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/andiva.html",
+      "width": 390,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/loremaesthetic.html",
+      "width": 390,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/taxonest.html",
+      "width": 390,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/lista.html",
+      "width": 390,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/mobilestyles.html",
+      "width": 390,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/uls.html",
+      "width": 390,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/exportportal.html",
+      "width": 390,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ru/vinrecords.html",
+      "width": 390,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/ro/index.html",
+      "width": 390,
+      "language": "ro",
+      "type": "home"
+    },
+    {
+      "path": "/ro/experience.html",
+      "width": 390,
+      "language": "ro",
+      "type": "experience"
+    },
+    {
+      "path": "/ro/projects.html",
+      "width": 390,
+      "language": "ro",
+      "type": "projects"
+    },
+    {
+      "path": "/ro/about.html",
+      "width": 390,
+      "language": "ro",
+      "type": "about"
+    },
+    {
+      "path": "/ro/contacts.html",
+      "width": 390,
+      "language": "ro",
+      "type": "contact"
+    },
+    {
+      "path": "/projects/ro/tvn.html",
+      "width": 390,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/bursa-muncii.html",
+      "width": 390,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/cetarom.html",
+      "width": 390,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/strand.html",
+      "width": 390,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/andiva.html",
+      "width": 390,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/loremaesthetic.html",
+      "width": 390,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/taxonest.html",
+      "width": 390,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/lista.html",
+      "width": 390,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/mobilestyles.html",
+      "width": 390,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/uls.html",
+      "width": 390,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/exportportal.html",
+      "width": 390,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/vinrecords.html",
+      "width": 390,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/en/index.html",
+      "width": 390,
+      "language": "en",
+      "type": "home"
+    },
+    {
+      "path": "/en/experience.html",
+      "width": 390,
+      "language": "en",
+      "type": "experience"
+    },
+    {
+      "path": "/en/projects.html",
+      "width": 390,
+      "language": "en",
+      "type": "projects"
+    },
+    {
+      "path": "/en/about.html",
+      "width": 390,
+      "language": "en",
+      "type": "about"
+    },
+    {
+      "path": "/en/contacts.html",
+      "width": 390,
+      "language": "en",
+      "type": "contact"
+    },
+    {
+      "path": "/projects/en/tvn.html",
+      "width": 390,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/bursa-muncii.html",
+      "width": 390,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/cetarom.html",
+      "width": 390,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/strand.html",
+      "width": 390,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/andiva.html",
+      "width": 390,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/loremaesthetic.html",
+      "width": 390,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/taxonest.html",
+      "width": 390,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/lista.html",
+      "width": 390,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/mobilestyles.html",
+      "width": 390,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/uls.html",
+      "width": 390,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/exportportal.html",
+      "width": 390,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/vinrecords.html",
+      "width": 390,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/services/ru/seo-promotion.html",
+      "width": 390,
+      "language": "ru",
+      "type": "service",
+      "service": "seo"
+    },
+    {
+      "path": "/services/ru/seo-audit.html",
+      "width": 390,
+      "language": "ru",
+      "type": "service",
+      "service": "seo-audit"
+    },
+    {
+      "path": "/services/ru/site-structure.html",
+      "width": 390,
+      "language": "ru",
+      "type": "service",
+      "service": "site-architecture"
+    },
+    {
+      "path": "/services/ru/local-seo.html",
+      "width": 390,
+      "language": "ru",
+      "type": "service",
+      "service": "local-seo"
+    },
+    {
+      "path": "/services/ro/promovare-seo.html",
+      "width": 390,
+      "language": "ro",
+      "type": "service",
+      "service": "seo"
+    },
+    {
+      "path": "/services/ro/audit-seo.html",
+      "width": 390,
+      "language": "ro",
+      "type": "service",
+      "service": "seo-audit"
+    },
+    {
+      "path": "/services/ro/structura-site.html",
+      "width": 390,
+      "language": "ro",
+      "type": "service",
+      "service": "site-architecture"
+    },
+    {
+      "path": "/services/ro/seo-local.html",
+      "width": 390,
+      "language": "ro",
+      "type": "service",
+      "service": "local-seo"
+    },
+    {
+      "path": "/services/en/seo-services.html",
+      "width": 390,
+      "language": "en",
+      "type": "service",
+      "service": "seo"
+    },
+    {
+      "path": "/services/en/technical-seo-audit.html",
+      "width": 390,
+      "language": "en",
+      "type": "service",
+      "service": "seo-audit"
+    },
+    {
+      "path": "/services/en/site-architecture.html",
+      "width": 390,
+      "language": "en",
+      "type": "service",
+      "service": "site-architecture"
+    },
+    {
+      "path": "/services/en/local-seo.html",
+      "width": 390,
+      "language": "en",
+      "type": "service",
+      "service": "local-seo"
+    },
+    {
+      "path": "/privacy.html",
+      "width": 390,
+      "language": "ru",
+      "type": "privacy"
+    },
+    {
+      "path": "/ro/privacy.html",
+      "width": 390,
+      "language": "ro",
+      "type": "privacy"
+    },
+    {
+      "path": "/en/privacy.html",
+      "width": 390,
+      "language": "en",
+      "type": "privacy"
+    },
+    {
+      "path": "/projects/ru/google-ads.html",
+      "width": 390,
+      "language": "ru",
+      "type": "project"
+    },
+    {
+      "path": "/projects/ro/google-ads.html",
+      "width": 390,
+      "language": "ro",
+      "type": "project"
+    },
+    {
+      "path": "/projects/en/google-ads.html",
+      "width": 390,
+      "language": "en",
+      "type": "project"
+    },
+    {
+      "path": "/services/ru/google-ads.html",
+      "width": 390,
+      "language": "ru",
+      "type": "service",
+      "service": "google-ads"
+    },
+    {
+      "path": "/services/ru/geo.html",
+      "width": 390,
+      "language": "ru",
+      "type": "service",
+      "service": "geo"
+    },
+    {
+      "path": "/services/ro/google-ads.html",
+      "width": 390,
+      "language": "ro",
+      "type": "service",
+      "service": "google-ads"
+    },
+    {
+      "path": "/services/ro/geo.html",
+      "width": 390,
+      "language": "ro",
+      "type": "service",
+      "service": "geo"
+    },
+    {
+      "path": "/services/en/google-ads.html",
+      "width": 390,
+      "language": "en",
+      "type": "service",
+      "service": "google-ads"
+    },
+    {
+      "path": "/services/en/geo.html",
+      "width": 390,
+      "language": "en",
+      "type": "service",
+      "service": "geo"
+    }
+  ],
+  "scenarios": [
+    {
+      "lang": "ru",
+      "width": 1366,
+      "consent": "passed"
+    },
+    {
+      "lang": "ru",
+      "width": 1366,
+      "forms": "passed",
+      "interceptedDeliveries": 5
+    },
+    {
+      "lang": "ro",
+      "width": 1366,
+      "consent": "passed"
+    },
+    {
+      "lang": "ro",
+      "width": 1366,
+      "forms": "passed",
+      "interceptedDeliveries": 5
+    },
+    {
+      "lang": "en",
+      "width": 1366,
+      "consent": "passed"
+    },
+    {
+      "lang": "en",
+      "width": 1366,
+      "forms": "passed",
+      "interceptedDeliveries": 5
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "consent": "passed"
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "forms": "passed",
+      "interceptedDeliveries": 5
+    },
+    {
+      "lang": "ro",
+      "width": 390,
+      "consent": "passed"
+    },
+    {
+      "lang": "ro",
+      "width": 390,
+      "forms": "passed",
+      "interceptedDeliveries": 5
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "consent": "passed"
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "forms": "passed",
+      "interceptedDeliveries": 5
+    }
+  ],
+  "errors": [],
+  "status": "passed",
+  "assertions": 774
+}
