@@ -225,6 +225,7 @@
     const analyticsStorage = 'analytics-consent';
     let analyticsActive = false;
     let analyticsChoice = null;
+    let analyticsStorageFailed = false;
     const path = location.pathname;
     const parts = path.split('/').filter(Boolean);
     const leaf = path.endsWith('/') ? 'index.html' : (parts.at(-1) || 'index.html');
@@ -249,12 +250,14 @@
             : ['service','contact','project','projects'].includes(pageType) ? 'commercial' : 'neutral'
     };
     const getChoice = () => {
-        try { return localStorage.getItem(analyticsStorage) ?? analyticsChoice; }
-        catch (_) { return analyticsChoice; }
+        if (analyticsStorageFailed) return analyticsChoice;
+        try { return localStorage.getItem(analyticsStorage); }
+        catch (_) { analyticsStorageFailed = true; return analyticsChoice; }
     };
     const setChoice = value => {
         analyticsChoice = value;
-        try { localStorage.setItem(analyticsStorage, value); } catch (_) {}
+        try { localStorage.setItem(analyticsStorage, value); }
+        catch (_) { analyticsStorageFailed = true; }
     };
     const accepted = () => analyticsActive && getChoice() === 'accepted';
     function track(event, params = {}) {
