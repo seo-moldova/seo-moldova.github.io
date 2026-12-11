@@ -26,6 +26,8 @@ class Page(HTMLParser):
 pages={};errors=[]
 for p in root.rglob('*.html'):
  if any(x.startswith('.') for x in p.relative_to(root).parts):continue
+ # Google verification tokens are not content pages; preserve their exact payload.
+ if re.fullmatch(r'google[0-9a-f]+\.html',p.name) and p.read_text().strip()==f'google-site-verification: {p.name}':continue
  doc=Page();doc.feed(p.read_text());pages[str(p.relative_to(root))]=doc
 def target(url,base):
  z=urlsplit(urljoin(base,url))

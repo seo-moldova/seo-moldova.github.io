@@ -1,0 +1,13 @@
+{
+  "name": "cv-analytics-qa",
+  "private": true,
+  "scripts": {
+    "test:analytics": "node tools/test-analytics-contract.mjs && node tools/test-analytics-dom.mjs",
+    "test:analytics:runtime": "node tools/test-analytics-runtime.mjs",
+    "test:analytics:browser": "node tools/test-analytics-browser.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "31.2.0",
+    "playwright": "1.62.1"
+  }
+}

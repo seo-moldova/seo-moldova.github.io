@@ -296,9 +296,23 @@
         script.dataset.googleAnalytics = 'gtm';
         document.head.appendChild(script);
     }
-    function revokeAnalytics() {
+    function stopAnalytics() {
         analyticsActive = false;
         window['ga-disable-G-W9MHRR5XNT'] = true;
+        // Update the loaded tag before leaving the page; never load it for a refusal.
+        if (window.gtag) window.gtag('consent', 'update', {analytics_storage:'denied',
+            ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+        // Remove only this integration's first-party Analytics cookies.
+        for (const pair of (document.cookie || '').split(';')) {
+            const name = pair.trim().split('=')[0];
+            if (name !== '_ga' && name !== '_ga_W9MHRR5XNT') continue;
+            const expiry = name + '=; Max-Age=0; path=/; SameSite=Lax';
+            document.cookie = expiry;
+            document.cookie = expiry + '; domain=' + location.hostname;
+        }
+    }
+    function revokeAnalytics() {
+        stopAnalytics();
         setChoice('declined');
         // Reload without the container, rather than leaving loaded tags active.
         location.reload();
@@ -353,16 +367,14 @@
             button.addEventListener('click', showBanner);
         });
         window.addEventListener('storage', event => {
-            if (event.key === analyticsStorage && analyticsActive && event.newValue !== 'accepted') {
-                analyticsActive = false;
-                window['ga-disable-G-W9MHRR5XNT'] = true;
+            if ((event.key === analyticsStorage || event.key === null) && analyticsActive && getChoice() !== 'accepted') {
+                stopAnalytics();
                 location.reload();
             }
         });
         window.addEventListener('pageshow', event => {
             if (event.persisted && analyticsActive && getChoice() !== 'accepted') {
-                analyticsActive = false;
-                window['ga-disable-G-W9MHRR5XNT'] = true;
+                stopAnalytics();
                 location.reload();
             }
         });

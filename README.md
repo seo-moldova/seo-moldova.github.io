@@ -74,3 +74,9 @@ Run `python tools/verify-static.py` for local links, anchors, canonical/hreflang
 Результаты проверки интерфейса, ссылок, SEO и GEO: [QUALITY_REVIEW](reports/QUALITY_REVIEW.md).
 
 После изменений услуг выполните `node tools/generate-services.mjs`, затем `node tools/structured-data.mjs`. Проверки: `python tools/verify-static.py` и `python tools/verify-quality.py`. Структурированные данные формируются в HTML; старый runtime-файл не должен менять их в браузере.
+
+### Аналитика
+
+[ANALYTICS_PLAN.md](ANALYTICS_PLAN.md) — согласованный этап; [результаты и приёмка](reports/ANALYTICS_IMPLEMENTATION.md), [методика ежемесячного отчёта](reports/ANALYTICS_MONTHLY_METHOD.md). Main сохраняет действующую аналитику; переход на GTM подготовлен в отдельном [черновом PR #1](https://github.com/seo-moldova/seo-moldova.github.io/pull/1). Не сливать до выполнения условий приёмки и отдельного разрешения на выпуск GTM.
+
+Предпубликационная проверка аналитики 11.12.2026: [результаты и ограничения](reports/ANALYTICS_PREFLIGHT_2026-12-11.md). Для автоматических проверок нужен Node 24+: `npm ci`, затем `npm run test:analytics`. Это контрактные и jsdom-тесты без реальных заявок. `npm run test:analytics:browser` требует работающего локального HTTP-сервера и Chromium (`npx playwright install chromium` либо `CHROMIUM_PATH`). Этот браузерный тест в текущем проходе не прошёл из-за ограничения среды; результаты jsdom его не заменяют. `npm run test:analytics:runtime` требует частных локальных файлов GTM_SCRIPT/GTAG_SCRIPT; credentials и скомпилированные скрипты не коммитить. Текущий результат runtime явно блокирует выпуск из-за Enhanced Measurement.
