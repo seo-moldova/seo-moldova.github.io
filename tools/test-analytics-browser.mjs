@@ -37,26 +37,33 @@ try {
     }
     await c.close();
   }
-  for(const [lang,prefix] of [['ru',''],['ro','/ro'],['en','/en']]) {
-    const c=await context(); const p=await c.newPage();const requests=[];
+  for(const width of [1366,390]) for(const [lang,prefix] of [['ru',''],['ro','/ro'],['en','/en']]) {
+    const c=await context(undefined,{width,height:900}); const p=await c.newPage();const requests=[];
     p.on('request',r=>{if(/google-analytics|googletagmanager/.test(r.url()))requests.push(r.url());});
     await p.goto(base+prefix+'/index.html?email=PRIVATE_SENTINEL#PRIVATE_FRAGMENT');
     check(requests.length===0,'no analytics before choice '+lang);
     await p.locator('[data-consent="declined"]').click();await p.reload();
     check(requests.length===0 && (await events(p)).length===0,'persistent decline '+lang);
+    const nextPrefix={ru:'/ro',ro:'/en',en:''}[lang];
+    await p.goto(base+nextPrefix+'/index.html');
+    check(requests.length===0 && (await events(p)).length===0,'decline across languages '+lang);
     await p.goto(base+prefix+'/privacy.html');await p.locator('[data-reset-consent]').click();
     await p.locator('[data-consent="accepted"]').click();
     check(requests.length===1,'one GTM request after consent '+lang);
     const cmds=await p.evaluate(()=>(window.dataLayer||[]).filter(x=>x[0]==='consent').map(x=>Array.from(x)));
     check(cmds[0][2].analytics_storage==='denied'&&cmds[1][2].analytics_storage==='granted','consent sequence '+lang);
+    const second=await c.newPage();await second.goto(base+prefix+'/index.html');
+    check((await events(second)).filter(e=>e.event==='cv_analytics_ready').length===1,'consent in second tab '+lang);
     await c.addCookies([{name:'_ga',value:'GA1.1.123.456',url:base}]);
-    await p.locator('[data-reset-consent]').click();await p.locator('[data-consent="declined"]').click();await p.waitForLoadState('load');
+    await p.locator('[data-reset-consent]').click();
+    await Promise.all([p.waitForEvent('load'),second.waitForEvent('load'),p.locator('[data-consent="declined"]').click()]);
     check((await p.evaluate(()=>localStorage.getItem('analytics-consent')))==='declined','revoked persisted '+lang);
     check(await p.locator('script[data-google-analytics]').count()===0,'no GTM after revoke '+lang);
+    check(await second.locator('script[data-google-analytics]').count()===0,'second tab revoked '+lang);
     check(!(await c.cookies()).some(x=>x.name==='_ga'),'analytics cookie removed '+lang);
-    results.scenarios.push({lang,consent:'passed'});
+    results.scenarios.push({lang,width,consent:'passed'});
     await c.close();
-    const fctx=await context('accepted'); const f=await fctx.newPage();let response='success',deliveries=0;
+    const fctx=await context('accepted',{width,height:900}); const f=await fctx.newPage();let response='success',deliveries=0;
     await fctx.route('https://formsubmit.co/**',async route=>{
       deliveries++;
       if(response==='network')return route.abort();
@@ -69,12 +76,13 @@ try {
     check((await events(f)).filter(e=>e.event==='form_start').length===1,'one form start '+lang);
     for(const state of ['provider','http','invalid','network','success']) {
       response=state;await f.locator('[type="submit"]').click();
+      await f.waitForFunction(()=>!document.querySelector('[type="submit"]').disabled);
       await f.locator('.form-status.is-'+(state==='success'?'success':'error')).waitFor();
       check((await events(f)).filter(e=>e.event==='generate_lead').length===(state==='success'?1:0),'lead only success '+lang+' '+state);
     }
     const all=await events(f);check(!/PRIVATE_|private@example/.test(JSON.stringify(all)),'no field or provider PII '+lang);
     check(all.filter(e=>e.event==='form_error').length===4,'all error categories '+lang);
-    results.scenarios.push({lang,forms:'passed',interceptedDeliveries:deliveries});await fctx.close();
+    results.scenarios.push({lang,width,forms:'passed',interceptedDeliveries:deliveries});await fctx.close();
   }
   results.status='passed';
 } catch(error) {results.status='failed';results.errors.push(error.stack);process.exitCode=1;}
