@@ -227,7 +227,7 @@
     let analyticsChoice = null;
     const path = location.pathname;
     const parts = path.split('/').filter(Boolean);
-    const leaf = parts.at(-1) || 'index.html';
+    const leaf = path.endsWith('/') ? 'index.html' : (parts.at(-1) || 'index.html');
     const slug = leaf.replace(/\.html$/, '');
     const pageType = /^cv[23]?\.html$/.test(leaf) ? 'cv'
         : parts[0] === 'services' ? 'service'
@@ -249,7 +249,7 @@
             : ['service','contact','project','projects'].includes(pageType) ? 'commercial' : 'neutral'
     };
     const getChoice = () => {
-        try { return localStorage.getItem(analyticsStorage); }
+        try { return localStorage.getItem(analyticsStorage) ?? analyticsChoice; }
         catch (_) { return analyticsChoice; }
     };
     const setChoice = value => {
@@ -285,7 +285,8 @@
             ...Object.fromEntries(Object.entries(context).filter(([,v]) => v !== undefined)),
             allow_google_signals:false, allow_ad_personalization_signals:false});
         window.dataLayer.push({'gtm.start': Date.now(), event:'gtm.js'});
-        window.dataLayer.push({event:'cv_analytics_ready', ...context});
+        window.dataLayer.push({event:'cv_analytics_ready', ...context,
+            safe_page_location: location.origin + location.pathname, safe_page_referrer: referrer});
         const script = document.createElement('script');
         script.async = true;
         script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NVVBKT7P';
