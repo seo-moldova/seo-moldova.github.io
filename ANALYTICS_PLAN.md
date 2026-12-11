@@ -78,7 +78,7 @@ AllMetrics: начать с get_current_user, обновить список ре
 
 | ID | Фактическое состояние |
 | --- | --- |
-| AN01 | Доступ восстановлен: siteOwner, успешные totals/page за ноябрь, Page indexing прочитан (3 indexed, 1 alternate canonical; 07.12). Sitemap подан 11.12, GSC Couldn't fetch, 0 discovered; повторная внешняя проверка HTTP 200, 78 уникальных URL, XML и robots совпадают с main. Нужен Test live URL в GSC и проверка URL выборки. AN01 открыт. |
+| AN01 | Доступ восстановлен: siteOwner, успешные totals/page за ноябрь, Page indexing прочитан (3 indexed, 1 alternate canonical; 07.12). Sitemap подан 11.12, GSC Couldn't fetch, 0 discovered; повторная внешняя проверка HTTP 200, 78 уникальных URL, XML и robots совпадают с main. Google Live Test 11.12 успешен (Crawl allowed Yes, Page fetch Successful). Остались подтверждение обработки sitemap и URL Inspection выборки HTML. AN01 открыт; независимые задачи продолжать. |
 | AN02 | Выполнен: рабочая область CV Analytics AN01-AN11 через AllMetrics создана, read_back_completed; снимок live v1 сохранён, GTM не опубликован. |
 | AN03 | Подготовлены Google tag на прежний поток и черновой код PR, без переключения main; runtime и выпуск не проверены. |
 | AN04 | Подготовлен consent mode и отзыв RU/RO/EN; mock-проверки пройдены, сетевой тест обязателен. |
