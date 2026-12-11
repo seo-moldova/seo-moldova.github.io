@@ -22,7 +22,7 @@
 | Источник | Назначение | Состояние на 11.12.2026 |
 | --- | --- | --- |
 | AllMetrics, подключение в ChatGPT | GSC, GA4, Keyword Planner, SERP и аудит сайта | Авторизация подтверждена; список источников доступен |
-| [Google Search Console](https://search.google.com/search-console/) | Индексация, клики, показы, позиции, запросы, страницы | URL-prefix найден; повторный Search Analytics за ноябрь отклонён Google из-за недостаточных прав, siteUnverifiedUser (11.12.2026) |
+| [Google Search Console](https://search.google.com/search-console/) | Индексация, клики, показы, позиции, запросы, страницы | URL-prefix найден; повторный Search Analytics за ноябрь отклонён Google из-за недостаточных прав, siteUnverifiedUser; файл подтверждения добавлен в main, верификация GSC ещё не подтверждена (11.12.2026) |
 | [Google Analytics](https://analytics.google.com/) | Сессии, события, конверсии и источники | Веб-поток подтверждён, 0 custom dimensions, только default purchase. Повторный отчёт по событиям за ноябрь успешно получен, прежний сбор подтверждён. GA4 Admin AllMetrics read-only (11.12.2026) |
 | [Google Tag Manager](https://tagmanager.google.com/) | Управление тегами | Личный веб-контейнер seo-moldova.github.io создан владельцем; обнаружен в AllMetrics. Live v1 Empty Container подтверждён до и после. Запись через AllMetrics подтверждена, отдельная workspace с 2 тегами, 2 триггерами, 13 DLV и Quick Preview. Публикации не было; main сохраняет прямой gtag.js; черновой PR #1. Браузерный runtime waiting_for_worker. |
 | Google Keyword Planner через AllMetrics | Частотность и новые исследования | Список ресурсов доступен; конкретный рекламный ресурс для нового исследования выбирать по действующему разрешению, не по чужому клиентскому аккаунту |

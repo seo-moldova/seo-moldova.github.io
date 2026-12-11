@@ -78,7 +78,7 @@ AllMetrics: начать с get_current_user, обновить список ре
 
 | ID | Фактическое состояние |
 | --- | --- |
-| AN01 | Заблокирован: siteUnverifiedUser, Search Analytics отклонён; требуется подтверждение GSC. |
+| AN01 | Файл подтверждения владельца добавлен в main (22966e2); ожидается подтверждение публичной доступности и Verify в GSC, затем повторный Search Analytics, sitemap и URL Inspection. AN01 открыт. |
 | AN02 | Выполнен: рабочая область CV Analytics AN01-AN11 через AllMetrics создана, read_back_completed; снимок live v1 сохранён, GTM не опубликован. |
 | AN03 | Подготовлены Google tag на прежний поток и черновой код PR, без переключения main; runtime и выпуск не проверены. |
 | AN04 | Подготовлен consent mode и отзыв RU/RO/EN; mock-проверки пройдены, сетевой тест обязателен. |
