@@ -75,3 +75,7 @@ Live Test /services/ru/seo-audit.html, 11.12.2026 20:56 Europe/Chisinau: URL is 
 AN02/AN08 не переоткрывались. GTM live повторно прочитан: v1 Empty Container без тегов. Main, URL, контент, sitemap, robots и клиентские аккаунты не изменялись. Документация и тесты обновлены только в существующем черновом PR.
 
 Официальные справки, прочитаны 11.12.2026: [custom dimensions, лимиты и задержка обработки](https://support.google.com/analytics/answer/14240153), [лимиты GA4](https://support.google.com/analytics/answer/11202874).
+
+## Уточнение после отдельного запуска CI
+
+Описанный выше локальный блокер сохранён, но frontend черновика теперь проверен настоящим Chromium на GitHub runner. [774 успешные проверки и точные границы результата](ANALYTICS_BROWSER_CI_2026-12-11.md). Исполнение нативного Google-контейнера в Chrome и приём GA4 по-прежнему не подтверждены.
