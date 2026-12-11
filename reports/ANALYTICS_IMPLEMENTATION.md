@@ -55,3 +55,7 @@
 ## AN01 — результат Live Test
 
 11.12.2026: владелец предоставил скриншот GSC URL Inspection / Test live URL для https://seo-moldova.github.io/sitemap.xml. Google Inspection Tool smartphone, crawl 12:01:39 PM (время интерфейса); URL is available to Google, Crawl allowed? Yes, Page fetch Successful, Indexing allowed? Yes. Доступность XML для инструмента Google подтверждена; это не доказательство успешного чтения в отчёте Sitemaps или индексации URL из карты. Ранее получен Couldn't fetch; нового статуса Sitemaps нет. Изменять XML/robots или запрашивать индексацию XML не нужно; повторно проверить статус Sitemaps, выполнить URL Inspection выборки HTML. AN01 остаётся открыт по критериям, независимую настройку GA4 продолжать. GA4/GTM/код сайта не изменялись.
+
+## AN08 — приёмка связи GA4/GSC
+
+11.12.2026: владелец создал связь Search Console–GA4 вручную. Повторное чтение открытой вкладки GA4 Admin → Search Console links для личного ресурса подтвердило строку связи с https://seo-moldova.github.io/ (URL-prefix), существующим веб-потоком и датой 11.12.2026. Идентификатор потока сверен с повторным чтением AllMetrics data_streams, Measurement ID G-W9MHRR5XNT; домен совпадает. AN08 выполнен. AN01 открыт по оставшимся проверкам обработки sitemap и выборки HTML; восстановленный ownership позволил выполнить AN08 независимо. Повторное чтение GA4 key_events/custom_dimensions: только purchase, пользовательских измерений нет. AN06/AN07 открыты. Появление связанных отчётов не проверено; данные могут появиться с задержкой. GTM и код сайта не менялись.
