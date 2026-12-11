@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-11",
+  "website": "https://seo-moldova.github.io/",
+  "method": "GA4 interface write followed by independent AllMetrics Admin read-back",
+  "dimensions": [
+    {
+      "parameterName": "project_name",
+      "displayName": "CV project name",
+      "description": "Stable public case study slug from the CV website.",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "page_type",
+      "displayName": "CV page type",
+      "description": "Page category: home, service, project, cv, contact, about, experience, projects, privacy or other.",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "cta_location",
+      "displayName": "CV CTA location",
+      "description": "Stable placement of an action: navigation, hero, footer, cta or content.",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "to_language",
+      "displayName": "CV destination language",
+      "description": "Destination page language for a language switch: ru, ro or en.",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "error_type",
+      "displayName": "CV form error type",
+      "description": "Safe form failure category: http, provider, network or invalid_response.",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "page_language",
+      "displayName": "CV page language",
+      "description": "Language of the viewed CV website page: ru, ro or en.",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "content_intent",
+      "displayName": "CV content intent",
+      "description": "Action or page context: commercial, career or neutral; not a visitor classification.",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "service_name",
+      "displayName": "CV service name",
+      "description": "Stable service identifier from the CV website event contract.",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "contact_method",
+      "displayName": "CV contact method",
+      "description": "Contact channel: email, telegram, contact_form or linkedin.",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "faq_id",
+      "displayName": "CV FAQ identifier",
+      "description": "Stable service and question number; excludes question text.",
+      "scope": "EVENT"
+    },
+    {
+      "parameterName": "from_language",
+      "displayName": "CV source language",
+      "description": "Source page language for a language switch: ru, ro or en.",
+      "scope": "EVENT"
+    }
+  ],
+  "metadataRecognizesAllParameters": true,
+  "standardEventDimensionLimit": 50,
+  "configuredCount": 11,
+  "enhancedMeasurement": {
+    "enabled": true,
+    "pageLoads": true,
+    "scrolls": true,
+    "videoEngagement": true,
+    "fileDownloads": true,
+    "outboundClicks": false,
+    "siteSearch": false,
+    "formInteractions": false,
+    "browserHistoryPageChanges": false
+  },
+  "notes": [
+    "Proto3 JSON omits false default boolean fields; UI and executed native runtime verify disabled options.",
+    "Settings affect the existing live stream immediately; website and GTM not published.",
+    "AN07 unchanged."
+  ]
+}

@@ -52,6 +52,7 @@ async function scenario(path,lang,kind){
     const link=w.document.querySelector('a[href^="https://t.me/"]')||w.document.querySelector('a[href^="mailto:"]');
     if(link)link.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true}));
     const faq=w.document.querySelector('.faq-list details');if(faq)faq.open=true;
+    if(kind==='cv'){const pdf=w.document.querySelector('.cv-context-nav a[download]');assert.ok(pdf,'CV PDF link');pdf.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true}));}
     await sleep(6000);
     const collected=unpack(requests);const views=collected.filter(e=>e.en==='page_view');
     assert.equal(views.length,1,'one page_view '+path);
@@ -63,6 +64,7 @@ async function scenario(path,lang,kind){
       assert.equal(collected.filter(e=>e.en==='generate_lead').length,1,'one confirmed lead');
       assert.equal(collected.filter(e=>e.en==='form_error').length,1,'one provider rejection');
     }
+    if(kind==='cv'){assert.equal(collected.filter(e=>e.en==='file_download').length,1,'one native PDF event');assert.ok(!collected.some(e=>e.en==='cv_download'),'no duplicate custom PDF');}
     const custom=collected.filter(e=>['generate_lead','form_error','click_email','click_telegram','faq_expand'].includes(e.en));
     assert.ok(!/PRIVATE|private@example/.test(JSON.stringify(custom)),'custom event privacy');
     const beforeRevocation=unpack(requests).length;
@@ -81,5 +83,5 @@ async function scenario(path,lang,kind){
 const cases=[['contacts.html','ru','contact'],['ro/contacts.html','ro','contact'],['en/contacts.html','en','contact'],['services/ru/seo-audit.html','ru','service'],['services/ro/audit-seo.html','ro','service'],['services/en/technical-seo-audit.html','en','service'],['cv.html','ru','cv'],['cv2.html','ro','cv'],['cv3.html','en','cv']];
 const results=[];
 for(let i=0;i<cases.length;i+=3)results.push(...await Promise.all(cases.slice(i,i+3).map(args=>scenario(...args))));
-const output={date:new Date().toISOString().slice(0,10),environment:'jsdom; Google-compiled preview and Google tag executed; all network intercepted; not a browser or GA4 ingestion test',results,releaseReady:!results.some(r=>r.releaseBlockers.length)};
+const output={date:new Date().toISOString().slice(0,10),environment:'jsdom; Google-compiled preview and Google tag executed; all network intercepted; not a browser or GA4 ingestion test',results,runtimeContractPassed:true,automaticEventBlockersRemaining:results.some(r=>r.releaseBlockers.length),releaseReady:false,remainingAcceptance:['real browser draft network','GA4 ingestion of draft events','explicit publication command']};
 mkdirSync('.audit',{recursive:true});writeFileSync('.audit/analytics-runtime.json',JSON.stringify(output,null,2));console.log(JSON.stringify(output,null,2));

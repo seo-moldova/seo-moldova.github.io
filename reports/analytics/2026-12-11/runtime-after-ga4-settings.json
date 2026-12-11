@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-11",
+  "environment": "jsdom; Google-compiled preview and Google tag executed; all network intercepted; not a browser or GA4 ingestion test",
+  "results": [
+    {
+      "path": "contacts.html",
+      "lang": "ru",
+      "kind": "contact",
+      "status": "passed_for_custom_contract",
+      "revocation": "no new collect requests; Analytics cookies removed",
+      "assets": "image loading intentionally intercepted",
+      "pageViewParameters": [
+        "page_language",
+        "page_type",
+        "content_intent"
+      ],
+      "eventCounts": {
+        "page_view": 1,
+        "scroll": 1,
+        "form_start": 1,
+        "form_error": 1,
+        "click_telegram": 1,
+        "generate_lead": 1
+      },
+      "releaseBlockers": [],
+      "errors": []
+    },
+    {
+      "path": "ro/contacts.html",
+      "lang": "ro",
+      "kind": "contact",
+      "status": "passed_for_custom_contract",
+      "revocation": "no new collect requests; Analytics cookies removed",
+      "assets": "image loading intentionally intercepted",
+      "pageViewParameters": [
+        "page_language",
+        "page_type",
+        "content_intent"
+      ],
+      "eventCounts": {
+        "page_view": 1,
+        "scroll": 1,
+        "form_start": 1,
+        "form_error": 1,
+        "click_telegram": 1,
+        "generate_lead": 1
+      },
+      "releaseBlockers": [],
+      "errors": []
+    },
+    {
+      "path": "en/contacts.html",
+      "lang": "en",
+      "kind": "contact",
+      "status": "passed_for_custom_contract",
+      "revocation": "no new collect requests; Analytics cookies removed",
+      "assets": "image loading intentionally intercepted",
+      "pageViewParameters": [
+        "page_language",
+        "page_type",
+        "content_intent"
+      ],
+      "eventCounts": {
+        "page_view": 1,
+        "scroll": 1,
+        "form_start": 1,
+        "form_error": 1,
+        "click_telegram": 1,
+        "generate_lead": 1
+      },
+      "releaseBlockers": [],
+      "errors": []
+    },
+    {
+      "path": "services/ru/seo-audit.html",
+      "lang": "ru",
+      "kind": "service",
+      "status": "passed_for_custom_contract",
+      "revocation": "no new collect requests; Analytics cookies removed",
+      "assets": "image loading intentionally intercepted",
+      "pageViewParameters": [
+        "page_language",
+        "page_type",
+        "content_intent"
+      ],
+      "eventCounts": {
+        "page_view": 1,
+        "scroll": 1,
+        "click_telegram": 1,
+        "faq_expand": 1
+      },
+      "releaseBlockers": [],
+      "errors": []
+    },
+    {
+      "path": "services/ro/audit-seo.html",
+      "lang": "ro",
+      "kind": "service",
+      "status": "passed_for_custom_contract",
+      "revocation": "no new collect requests; Analytics cookies removed",
+      "assets": "image loading intentionally intercepted",
+      "pageViewParameters": [
+        "page_language",
+        "page_type",
+        "content_intent"
+      ],
+      "eventCounts": {
+        "page_view": 1,
+        "scroll": 1,
+        "click_telegram": 1,
+        "faq_expand": 1
+      },
+      "releaseBlockers": [],
+      "errors": []
+    },
+    {
+      "path": "services/en/technical-seo-audit.html",
+      "lang": "en",
+      "kind": "service",
+      "status": "passed_for_custom_contract",
+      "revocation": "no new collect requests; Analytics cookies removed",
+      "assets": "image loading intentionally intercepted",
+      "pageViewParameters": [
+        "page_language",
+        "page_type",
+        "content_intent"
+      ],
+      "eventCounts": {
+        "page_view": 1,
+        "scroll": 1,
+        "click_telegram": 1,
+        "faq_expand": 1
+      },
+      "releaseBlockers": [],
+      "errors": []
+    },
+    {
+      "path": "cv.html",
+      "lang": "ru",
+      "kind": "cv",
+      "status": "passed_for_custom_contract",
+      "revocation": "no new collect requests; Analytics cookies removed",
+      "assets": "image loading intentionally intercepted",
+      "pageViewParameters": [
+        "page_language",
+        "page_type",
+        "content_intent"
+      ],
+      "eventCounts": {
+        "page_view": 1,
+        "scroll": 1,
+        "click_telegram": 1,
+        "file_download": 1
+      },
+      "releaseBlockers": [],
+      "errors": []
+    },
+    {
+      "path": "cv2.html",
+      "lang": "ro",
+      "kind": "cv",
+      "status": "passed_for_custom_contract",
+      "revocation": "no new collect requests; Analytics cookies removed",
+      "assets": "image loading intentionally intercepted",
+      "pageViewParameters": [
+        "page_language",
+        "page_type",
+        "content_intent"
+      ],
+      "eventCounts": {
+        "page_view": 1,
+        "scroll": 1,
+        "click_telegram": 1,
+        "file_download": 1
+      },
+      "releaseBlockers": [],
+      "errors": []
+    },
+    {
+      "path": "cv3.html",
+      "lang": "en",
+      "kind": "cv",
+      "status": "passed_for_custom_contract",
+      "revocation": "no new collect requests; Analytics cookies removed",
+      "assets": "image loading intentionally intercepted",
+      "pageViewParameters": [
+        "page_language",
+        "page_type",
+        "content_intent"
+      ],
+      "eventCounts": {
+        "page_view": 1,
+        "scroll": 1,
+        "click_telegram": 1,
+        "file_download": 1
+      },
+      "releaseBlockers": [],
+      "errors": []
+    }
+  ],
+  "runtimeContractPassed": true,
+  "automaticEventBlockersRemaining": false,
+  "releaseReady": false,
+  "remainingAcceptance": [
+    "real browser draft network",
+    "GA4 ingestion of draft events",
+    "explicit publication command"
+  ]
+}

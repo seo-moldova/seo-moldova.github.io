@@ -7,6 +7,7 @@ import csv,json
 root=Path(__file__).resolve().parents[1];origin='https://seo-moldova.github.io';out=root/'reports/quality/2026-11-18';out.mkdir(parents=True,exist_ok=True)
 pages={};links={};incoming=Counter();titles=defaultdict(list)
 for p in root.rglob('*.html'):
+ if any(x.startswith('.') or x=='node_modules' for x in p.relative_to(root).parts):continue
  d=html.fromstring(p.read_text());canon=d.xpath('//link[@rel="canonical"]/@href')
  if not canon or any('noindex' in x for x in d.xpath('//meta[@name="robots"]/@content')):continue
  path=urlsplit(canon[0]).path;pages[path]=(p,d)
