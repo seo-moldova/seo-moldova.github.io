@@ -687,3 +687,5 @@ AN03–AN05: [черновой PR #1](https://github.com/seo-moldova/seo-moldova
 ## AN01 — файл подтверждения GSC, 11.12.2026
 
 Владелец предоставил HTML-файл подтверждения Google. Файл без изменения содержимого добавлен в корень main: коммит [22966e2](https://github.com/seo-moldova/seo-moldova.github.io/commit/22966e2d8b0dbea0e10adb619e2aedd0ca06d5f4). Повторное чтение из main подтвердило совпадение с оригиналом. При первой публичной проверке GitHub Pages вернул 404; [сборка](https://github.com/seo-moldova/seo-moldova.github.io/actions/runs/48758186137) находилась in_progress. После появления файла по публичному URL владелец должен нажать Verify в GSC, затем повторить проверки доступа, Search Analytics, sitemap и URL Inspection. AN01 остаётся открытым до выполнения критериев. GTM, GA4 и черновой PR не изменялись.
+
+Повторная проверка: сборка 48758186137 completed/success; публичный URL вернул HTTP 200 и ожидаемую строку Google site verification. Установка файла подтверждена. Нажатие Verify владельцем и повторная проверка GSC ещё необходимы.
